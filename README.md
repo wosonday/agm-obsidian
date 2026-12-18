@@ -27,7 +27,7 @@ Thao tác: `Done`, `Reply`, `Manage`, `daemon start/stop/restart`, `policy on/of
 ## Yêu cầu
 
 - Windows, Obsidian desktop.
-- `agm` đã cài và nằm ở đường dẫn tuyệt đối tới file `.exe` (đặt trong Settings của plugin).
+- `agm` (agmag, công cụ riêng, **không nằm trong repo này**) đã cài trên Windows; đặt đường dẫn `agm.exe` trong Settings của plugin.
 - Node.js 22+ và npm để build.
 
 ## Build
@@ -52,20 +52,23 @@ Dùng script (sau khi `npm run build`):
 Script chỉ nhận thư mục là vault (có `.obsidian`), không ghi đè file có sẵn nếu thiếu `-Force`,
 và không tự chuyển từ symlink sang sao chép khi symlink bị từ chối.
 
-Hoặc làm tay: chép hoặc tạo symlink **đúng ba file trên** vào `<vault>\.obsidian\plugins\agm-panel\`
-(không link cả thư mục dự án hay `node_modules`).
+Chỉ ba file `main.js`, `manifest.json`, `styles.css` được đưa vào
+`<vault>\.obsidian\plugins\agm-panel\`. Đừng link cả thư mục dự án hay `node_modules`, vì Obsidian sẽ quét và bị treo.
+Không bật Developer Mode thì dùng `-Mode Copy` (phải chạy lại sau mỗi lần build).
 
-```powershell
-$src = '<đường dẫn repo này>'
-$dst = '<vault>\.obsidian\plugins\agm-panel'
-New-Item -ItemType Directory -Force $dst | Out-Null
-foreach ($f in 'main.js','manifest.json','styles.css') {
-  New-Item -ItemType SymbolicLink -Path "$dst\$f" -Target "$src\$f"   # cần Developer Mode
-}
-```
+Cuối cùng, bật **agm-panel** trong *Settings → Community plugins* và mở panel bằng lệnh **"Mở agm-panel"** (`Ctrl+P`).
 
-Không bật Developer Mode thì dùng `Copy-Item` thay cho symlink (phải chép lại sau mỗi lần build).
-Rồi bật **agm-panel** trong *Settings → Community plugins* và mở bằng lệnh **"Mở agm-panel"**.
+## Cài đặt trong plugin
+
+- Đường dẫn `agm.exe` (phải là đường dẫn tuyệt đối tới `.exe`).
+- Chu kỳ làm mới: 5–10 giây (mặc định 8).
+- Danh sách file harness (`.toml`/`.md`) để mở nhanh từ panel.
+
+## Trạng thái
+
+Phiên bản 0.1.0, đang thử nghiệm. Đã kiểm chứng với dữ liệu thật: hiển thị đủ 6 khối. Các thao tác ghi
+(`Done`, `Reply`, `Manage`, `daemon`, `policy`) mới được kiểm thử bằng test tự động và fixture, chưa được
+xác nhận đầy đủ trên hệ thống thật. Chi tiết ở [`docs/SMOKE-TEST.md`](docs/SMOKE-TEST.md).
 
 ## Lưu ý an toàn
 
