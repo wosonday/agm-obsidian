@@ -27,7 +27,7 @@ Thao tác: `Done`, `Reply`, `Manage`, `daemon start/stop/restart`, `policy on/of
 ## Yêu cầu
 
 - Windows, Obsidian desktop.
-- `agm` (agmag, công cụ riêng, **không nằm trong repo này**) đã cài trên Windows; đặt đường dẫn `agm.exe` trong Settings của plugin.
+- `agm` (agmag, công cụ riêng, **không nằm trong repo này**) đã cài trên Windows. Mặc định plugin tự dò `%USERPROFILE%\.cargo\bin\agm.exe`; nếu `agm.exe` ở nơi khác, nhập đường dẫn tuyệt đối trong Settings của plugin.
 - Node.js 22+ và npm để build.
 
 ## Build
@@ -40,7 +40,25 @@ npm run build      # typecheck + tạo main.js
 
 Kết quả: `main.js` (không được commit). Plugin cần ba file: `main.js`, `manifest.json`, `styles.css`.
 
-## Cài vào vault
+## Cài bằng BRAT (khuyến nghị cho người dùng)
+
+1. Cài plugin **BRAT** (*Obsidian42 - BRAT*) từ Community plugins và bật nó.
+2. Mở lệnh **"BRAT: Add a beta plugin for testing"** (`Ctrl+P`), nhập `wosonday/agm-obsidian`.
+3. Bật **agm-panel** trong *Settings → Community plugins*, rồi chạy lệnh **"Mở agm-panel"**.
+
+BRAT tải bản **Release mới nhất** (ba file `main.js`, `manifest.json`, `styles.css`) và tự cập nhật khi có release mới.
+
+## Phát hành (dành cho người bảo trì)
+
+```bash
+npm ci && npm test && npm run build
+# tăng "version" trong manifest.json, package.json và thêm vào versions.json
+gh release create <version> main.js manifest.json styles.css --title "<version>" --notes "..."
+```
+
+Tag **phải trùng đúng** `version` trong `manifest.json` (ví dụ `0.1.0`, không có chữ `v`), và ba file phải là asset riêng của release.
+
+## Cài thủ công vào vault (từ mã nguồn)
 
 Dùng script (sau khi `npm run build`):
 

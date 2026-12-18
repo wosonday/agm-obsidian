@@ -1,3 +1,5 @@
+import { homedir } from "node:os";
+import { win32 } from "node:path";
 import { PluginSettingTab, Setting } from "obsidian";
 import type AgmPanelPlugin from "./main";
 import { isAbsoluteFile } from "./harness";
@@ -8,17 +10,22 @@ export interface PanelSettings {
   harnessFiles: string[];
 }
 
+/** `exe` rỗng = tự dò: `%USERPROFILE%\.cargo\bin\agm.exe` (nơi `cargo install` đặt agm). */
 export const DEFAULT_SETTINGS: PanelSettings = {
-  exe: "C:\\Users\\thanh\\.cargo\\bin\\agm.exe",
+  exe: "",
   intervalSeconds: 8,
   harnessFiles: ["~/.agmag/providers.toml"],
 };
+
+export function resolveExe(exe: string, home: string): string {
+  return exe || win32.join(home, ".cargo", "bin", "agm.exe");
+}
 
 export function loadSettings(raw: unknown): PanelSettings {
   const data = raw && typeof raw === "object" ? raw as Partial<PanelSettings> : {};
   const { exe, intervalSeconds, harnessFiles } = data;
   return {
-    exe: typeof exe === "string" && isAbsoluteFile(exe) && /\.exe$/i.test(exe)
+    exe: typeof exe === "string" && (exe === "" || isAbsoluteFile(exe) && /\.exe$/i.test(exe))
       ? exe : DEFAULT_SETTINGS.exe,
     intervalSeconds: typeof intervalSeconds === "number" && intervalSeconds >= 5 && intervalSeconds <= 10
       ? intervalSeconds : DEFAULT_SETTINGS.intervalSeconds,
@@ -35,8 +42,9 @@ export class PanelSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl, panel } = this;
     containerEl.replaceChildren();
-    new Setting(containerEl).setName("Đường dẫn tuyệt đối tới agm.exe").addText(text => {
-      text.setValue(panel.settings.exe);
+    new Setting(containerEl).setName("Đường dẫn tuyệt đối tới agm.exe")
+      .setDesc("Để trống để tự dò %USERPROFILE%\\.cargo\\bin\\agm.exe").addText(text => {
+      text.setPlaceholder(resolveExe("", homedir())).setValue(panel.settings.exe);
       text.inputEl.addEventListener("change", async () => {
         await panel.saveSettings({ ...panel.settings, exe: text.getValue().trim() });
         text.setValue(panel.settings.exe);

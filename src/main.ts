@@ -4,7 +4,8 @@ import { Actions } from "./actions";
 import { emptyModel, type Model } from "./model";
 import { createPoller, type Poller } from "./poller";
 import { createRunner } from "./runner";
-import { loadSettings, PanelSettingTab, type PanelSettings } from "./settings";
+import { homedir } from "node:os";
+import { loadSettings, PanelSettingTab, resolveExe, type PanelSettings } from "./settings";
 import { AgmPanelView, VIEW_TYPE } from "./view";
 
 export default class AgmPanelPlugin extends Plugin {
@@ -71,7 +72,7 @@ export default class AgmPanelPlugin extends Plugin {
   private configure(): void {
     if (process.platform !== "win32") return;
     this.poller?.dispose();
-    const run = createRunner(this.settings.exe, execFile, 5000);
+    const run = createRunner(resolveExe(this.settings.exe, homedir()), execFile, 5000);
     this.poller = createPoller(run, this.settings.intervalSeconds * 1000, this.publish);
     this.actions = new Actions(run, this.poller);
     this.publish(emptyModel());

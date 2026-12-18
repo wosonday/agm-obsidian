@@ -3,19 +3,29 @@ import { expect, it, vi } from "vitest";
 import type { App } from "obsidian";
 import manifest from "../manifest.json";
 import AgmPanelPlugin from "../src/main";
-import { DEFAULT_SETTINGS, loadSettings } from "../src/settings";
+import { DEFAULT_SETTINGS, loadSettings, resolveExe } from "../src/settings";
 import { resolveHarnessPath, openHarnessFile } from "../src/harness";
 
 const exe = String.raw`C:\Program Files\agm\agm.exe`;
-const home = String.raw`C:\Users\thanh`;
-const providers = String.raw`C:\Users\thanh\.agmag\providers.toml`;
+const home = String.raw`C:\Users\alice`;
+const providers = String.raw`C:\Users\alice\.agmag\providers.toml`;
 
 it("defaults", () => {
   expect(loadSettings(null)).toEqual({
-    exe: String.raw`C:\Users\thanh\.cargo\bin\agm.exe`, intervalSeconds: 8,
+    exe: "", intervalSeconds: 8,
     harnessFiles: ["~/.agmag/providers.toml"],
   });
   expect(loadSettings("bad")).toEqual(DEFAULT_SETTINGS);
+});
+
+it("resolves exe: explicit path wins, empty falls back to the cargo install of the current user", () => {
+  expect(resolveExe(exe, home)).toBe(exe);
+  expect(resolveExe("", home)).toBe(String.raw`C:\Users\alice\.cargo\bin\agm.exe`);
+});
+
+it("keeps an explicit exe across a reload and never stores a hardcoded user path", () => {
+  expect(loadSettings({ exe }).exe).toBe(exe);
+  expect(JSON.stringify(DEFAULT_SETTINGS)).not.toMatch(/Users/);
 });
 
 it("validates interval", () => {

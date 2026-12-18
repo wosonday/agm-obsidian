@@ -42,7 +42,7 @@ plugin không giữ trạng thái riêng.
 ## 3. Ràng buộc
 
 - Chỉ chạy trên desktop (`isDesktopOnly: true`), cần `child_process`.
-- `agm` chạy bên Windows: mặc định `C:\Users\thanh\.cargo\bin\agm.exe`, đường dẫn đổi được
+- `agm` chạy bên Windows: mặc định `C:\Users\<user>\.cargo\bin\agm.exe`, đường dẫn đổi được
   trong cài đặt. `agm ps`/`quota` đã gộp cả tài khoản `win` lẫn `@wsl`, nên không cần gọi WSL.
 - Chỉ gọi `agm` bằng `execFile` với mảng tham số (không qua shell); nội dung `reply` là tham số,
   không ghép vào chuỗi lệnh.
@@ -118,3 +118,7 @@ Nơi làm việc: thư mục dự án `D:\.harnessing\agm-panel`. Cài vào vaul
 - Cú pháp chính xác của `agm policy`, `agm manage`, `agm daemon restart` và mã thoát khi lỗi.
 - Có cho `reply` gửi tới terminal đang `working` hay chặn; nên theo hành vi của `agm`.
 - Bố cục chi tiết, màu sắc, chọn giữa bảng hay thẻ cho danh sách terminals.
+
+## Cập nhật sau 0.1.0
+- Mặc định xe là chuỗi rỗng: plugin tự dò `%USERPROFILE%\.cargo\bin\agm.exe` (`resolveExe`). Đường dẫn do người dùng nhập vẫn phải là `.exe` tuyệt đối.
+

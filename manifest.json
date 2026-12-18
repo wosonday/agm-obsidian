@@ -3,7 +3,8 @@
   "name": "agm-panel",
   "version": "0.1.0",
   "minAppVersion": "1.7.2",
-  "description": "Xem và điều khiển agm trên Windows từ thanh bên.",
-  "author": "agm-panel",
+  "description": "View and control the agm CLI (agmag) from a sidebar panel on Windows.",
+  "author": "wosonday",
+  "authorUrl": "https://github.com/wosonday",
   "isDesktopOnly": true
 }
