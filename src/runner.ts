@@ -25,6 +25,11 @@ function classify(error: Pick<ExecFileException, "code" | "killed">): RunFailure
   return { kind: "spawn", code, message: "Không chạy được agm.exe" };
 }
 
+function isMutation([command, subcommand]: readonly string[]): boolean {
+  if (command === "reply" || command === "done" || command === "manage") return true;
+  return (command === "daemon" || command === "policy") && subcommand !== "status";
+}
+
 export function createRunner(exe: string, exec: Exec, timeoutMs: number): Runner {
   return args => new Promise(resolve => {
     try {
@@ -40,16 +45,12 @@ export function createRunner(exe: string, exec: Exec, timeoutMs: number): Runner
           return;
         }
         const output = stdout.trim();
-        const emptyAllowed = ["reply", "done", "manage"].includes(args[0]) ||
-          (args[0] === "daemon" && args[1] !== "status");
-        if (!output && emptyAllowed) {
-          resolve({ ok: true, value: null });
-          return;
-        }
         try {
           resolve({ ok: true, value: JSON.parse(output) });
         } catch {
-          resolve({ ok: false, error: { kind: "json", message: "agm trả về JSON không hợp lệ" } });
+          // A mutation that exited 0 has happened, even if it printed prose ("stopped", "Replied to #2.").
+          if (isMutation(args)) resolve({ ok: true, value: output || null });
+          else resolve({ ok: false, error: { kind: "json", message: "agm trả về JSON không hợp lệ" } });
         }
       });
       child.stdin?.end();
