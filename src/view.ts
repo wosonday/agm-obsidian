@@ -13,6 +13,8 @@ interface PanelControls {
   actions: Pick<Actions, "execute">;
   refresh(): Promise<void>;
   harnessFiles: string[];
+  attach?(view: AgmPanelView): void;
+  detach?(view: AgmPanelView): void;
 }
 
 export function formatAge(seconds: number): string {
@@ -44,9 +46,11 @@ export class AgmPanelView extends ItemView {
 
   async onOpen(): Promise<void> {
     this.contentEl.classList.add("agm-panel");
+    this.controls.attach?.(this);
   }
 
   async onClose(): Promise<void> {
+    this.controls.detach?.(this);
     this.current = undefined;
     this.contentEl.replaceChildren();
   }
