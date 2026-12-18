@@ -42,7 +42,17 @@ Kết quả: `main.js` (không được commit). Plugin cần ba file: `main.js`
 
 ## Cài vào vault
 
-Chép hoặc tạo symlink **đúng ba file trên** vào `<vault>\.obsidian\plugins\agm-panel\`
+Dùng script (sau khi `npm run build`):
+
+```powershell
+.\scripts\install.ps1 -Vault '<vault>'                 # symlink, cần Developer Mode
+.\scripts\install.ps1 -Vault '<vault>' -Mode Copy      # sao chép
+```
+
+Script chỉ nhận thư mục là vault (có `.obsidian`), không ghi đè file có sẵn nếu thiếu `-Force`,
+và không tự chuyển từ symlink sang sao chép khi symlink bị từ chối.
+
+Hoặc làm tay: chép hoặc tạo symlink **đúng ba file trên** vào `<vault>\.obsidian\plugins\agm-panel\`
 (không link cả thư mục dự án hay `node_modules`).
 
 ```powershell
