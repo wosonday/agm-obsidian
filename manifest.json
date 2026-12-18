@@ -1,0 +1,9 @@
+{
+  "id": "agm-panel",
+  "name": "agm-panel",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.2",
+  "description": "Xem và điều khiển agm trên Windows từ thanh bên.",
+  "author": "agm-panel",
+  "isDesktopOnly": true
+}

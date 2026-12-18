@@ -1,0 +1,20 @@
+{
+  "name": "agm-panel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Obsidian panel for agm (agmag) on Windows",
+  "main": "main.js",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node esbuild.config.mjs production"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 957,
+    "ts_ms": 1797258895042,
+    "terminal": "t1c4",
+    "source": "context",
+    "kind": "warn",
+    "text": "t1c4 đã dùng từ 40% ngữ cảnh trở lên",
+    "resolved_ms": null,
+    "reply": null
+  },
+  {
+    "id": 958,
+    "ts_ms": 1797259545574,
+    "terminal": "t1c4",
+    "source": "rotation",
+    "kind": "unmanaged",
+    "text": "t1c4 (claude-code) đã đạt 67% ngữ cảnh (mở tay, chưa bật quản lý) — chạy `agm manage t1c4` để tự động bàn giao hoặc tự bàn giao sang phiên mới.",
+    "resolved_ms": null,
+    "reply": null
+  },
+  {
+    "id": 966,
+    "ts_ms": 1797329957367,
+    "terminal": "t1c9",
+    "source": "context",
+    "kind": "warn",
+    "text": "t1c9 đã dùng từ 40% ngữ cảnh trở lên",
+    "resolved_ms": null,
+    "reply": null
+  }
+]

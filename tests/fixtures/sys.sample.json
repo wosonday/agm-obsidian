@@ -1,0 +1,68 @@
+{
+  "memory": {
+    "total_bytes": 33975025664,
+    "used_bytes": 19951816704,
+    "used_percent": 58.724949618333866,
+    "swap_total_bytes": 4026531840,
+    "swap_used_bytes": 0
+  },
+  "cpu": {
+    "usage_percent": 19.78398895263672,
+    "logical_cores": 12,
+    "per_core_percent": [
+      27.621803283691406,
+      16.051651000976562
+    ]
+  },
+  "disks": [
+    {
+      "mount": "C:\\",
+      "file_system": "NTFS",
+      "total_bytes": 509166481408,
+      "available_bytes": 198196314112,
+      "used_percent": 61.07435949752093,
+      "removable": false,
+      "read_bytes_per_s": 0.0,
+      "write_bytes_per_s": 0.0,
+      "also_mounted_at": []
+    }
+  ],
+  "agents": [
+    {
+      "agent": "claude-code",
+      "processes": 40,
+      "memory_bytes": 1769627648,
+      "cpu_percent": 0.495049516359965
+    },
+    {
+      "agent": "claude-app",
+      "processes": 11,
+      "memory_bytes": 1146916864,
+      "cpu_percent": 0.0
+    },
+    {
+      "agent": "agy-app",
+      "processes": 10,
+      "memory_bytes": 1060741120,
+      "cpu_percent": 0.0
+    },
+    {
+      "agent": "opencode",
+      "processes": 3,
+      "memory_bytes": 371425280,
+      "cpu_percent": 0.0
+    },
+    {
+      "agent": "codex-app",
+      "processes": 19,
+      "memory_bytes": 362672128,
+      "cpu_percent": 0.0
+    },
+    {
+      "agent": "codex",
+      "processes": 2,
+      "memory_bytes": 102227968,
+      "cpu_percent": 0.0
+    }
+  ]
+}

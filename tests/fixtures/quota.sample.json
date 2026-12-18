@@ -1,0 +1,50 @@
+[
+  {
+    "provider": "agy-3p",
+    "window_minutes": 300,
+    "used_percent": 10.048502683639526,
+    "left_percent": 100.0,
+    "resets_at_s": 1797060283,
+    "observed_ms": 1797042444407,
+    "reset_passed": true,
+    "stale": true,
+    "observed_age_s": 518265,
+    "limited": false
+  },
+  {
+    "provider": "agy-3p",
+    "window_minutes": 10080,
+    "used_percent": 100.0,
+    "left_percent": 100.0,
+    "resets_at_s": 1797315982,
+    "observed_ms": 1797315877319,
+    "reset_passed": true,
+    "stale": true,
+    "observed_age_s": 244832,
+    "limited": false
+  },
+  {
+    "provider": "agy-3p@wsl",
+    "window_minutes": 300,
+    "used_percent": 0.0,
+    "left_percent": 100.0,
+    "resets_at_s": 0,
+    "observed_ms": 1797278971987,
+    "reset_passed": true,
+    "stale": true,
+    "observed_age_s": 281738,
+    "limited": false
+  },
+  {
+    "provider": "agy-3p@wsl",
+    "window_minutes": 10080,
+    "used_percent": 20.694994926452637,
+    "left_percent": 79.30500507354736,
+    "resets_at_s": 1797822508,
+    "observed_ms": 1797560170171,
+    "reset_passed": false,
+    "stale": false,
+    "observed_age_s": 539,
+    "limited": false
+  }
+]
